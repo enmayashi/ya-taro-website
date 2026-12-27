@@ -609,6 +609,84 @@ transition: transform .35s, border-color .35s, box-shadow .35s;
     box-shadow: 0 0 25px rgba(198, 166, 107, .3);
 }
 
+/* Форма записи YA TARO */
+.booking-form {
+    max-width: 560px;
+    margin: 35px auto 0;
+    display: grid;
+    gap: 16px;
+    text-align: left;
+}
+.booking-field { display: grid; gap: 8px; }
+.booking-field label {
+    color: #e7ca8b;
+    font: 13px Arial, sans-serif;
+    letter-spacing: .4px;
+}
+.booking-field input,
+.booking-field select,
+.booking-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid rgba(198, 166, 107, .4);
+    border-radius: 10px;
+    outline: none;
+    background: rgba(7, 13, 28, .58);
+    color: #f5f0e8;
+    font: 14px Arial, sans-serif;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+.booking-field input:focus,
+.booking-field select:focus,
+.booking-field textarea:focus {
+    border-color: #d8bb7c;
+    box-shadow: 0 0 0 3px rgba(216, 187, 124, .12);
+}
+.booking-field select option { background: #10182e; color: #f5f0e8; }
+.booking-field textarea { min-height: 110px; resize: vertical; }
+.booking-submit {
+    width: 100%;
+    margin-top: 5px;
+    padding: 15px 24px;
+    border: 1px solid #c6a66b;
+    border-radius: 30px;
+    background: rgba(198, 166, 107, .12);
+    color: #e7ca8b;
+    font: 14px Georgia, 'Times New Roman', serif;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+.booking-submit:hover {
+    background: #c6a66b;
+    color: #10182e;
+    box-shadow: 0 0 25px rgba(198, 166, 107, .3);
+}
+.booking-note {
+    max-width: 560px;
+    margin: 16px auto 0;
+    color: #929bb0;
+    font: 12px/1.6 Arial, sans-serif;
+}
+body.light-theme .booking-field label { color: #72558d; }
+body.light-theme .booking-field input,
+body.light-theme .booking-field select,
+body.light-theme .booking-field textarea {
+    border-color: rgba(130, 105, 155, .35);
+    background: rgba(255, 255, 255, .62);
+    color: #514363;
+}
+body.light-theme .booking-field input:focus,
+body.light-theme .booking-field select:focus,
+body.light-theme .booking-field textarea:focus {
+    border-color: #9874b5;
+    box-shadow: 0 0 0 3px rgba(150, 115, 185, .12);
+}
+body.light-theme .booking-field select option { background: #f2edf7; color: #514363; }
+body.light-theme .booking-submit { color: #72558d; border-color: #a88bbd; }
+body.light-theme .booking-submit:hover { background: #a88bbd; color: #fff; }
+body.light-theme .booking-note { color: #766b87; }
+
 @media (max-width: 700px) {
     .contact-content {
         padding: 40px 20px;
@@ -1208,70 +1286,6 @@ body > main {
 .cosmic-background {
     display: none;
 }
-/* Музыкальный плеер YA TARO */
-.music-player {
-    position: fixed;
-    right: 25px;
-    bottom: 25px;
-    z-index: 20;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 14px;
-    width: 220px;
-    background: rgba(7, 13, 28, 0.88);
-    border: 1px solid rgba(218, 190, 125, 0.45);
-    border-radius: 16px;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 0 25px rgba(160, 120, 220, 0.18);
-}
-
-.music-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 11px;
-    border: 1px solid rgba(218, 190, 125, 0.55);
-    border-radius: 10px;
-    background: linear-gradient(135deg, rgba(100, 75, 145, 0.35), rgba(20, 30, 60, 0.7));
-    color: #e8d5a3;
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-.music-toggle:hover {
-    background: rgba(130, 100, 180, 0.35);
-    box-shadow: 0 0 18px rgba(190, 155, 230, 0.25);
-    transform: translateY(-2px);
-}
-
-.music-toggle span:first-child {
-    font-size: 22px;
-}
-
-.music-volume {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #d8c28f;
-}
-
-.music-volume input {
-    width: 100%;
-    accent-color: #c9a96e;
-    cursor: pointer;
-}
-
-@media (max-width: 600px) {
-    .music-player {
-        right: 12px;
-        bottom: 12px;
-        width: 190px;
-    }
-}
 /* Переключатель темы YA TARO */
 .theme-toggle {
     width: 42px;
@@ -1336,20 +1350,9 @@ body.light-theme .theme-toggle {
     border-color: rgba(100, 85, 125, 0.4);
 }
 
-body.light-theme .music-player {
-    background: rgba(225, 220, 239, 0.58);
-    border-color: rgba(130, 110, 165, 0.35);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 0 25px rgba(120, 100, 170, 0.12);
-}
-
 body.light-theme .music-toggle {
     color: #49405d;
     background: linear-gradient(135deg, #c2b8d2, #b3b7cc);
-}
-
-body.light-theme .music-volume {
-    color: #514466;
 }
 
 body.light-theme .nebula-layer {
@@ -1577,6 +1580,96 @@ body.light-theme .footer-links a:hover {
 body.light-theme .footer-copy {
     color: #857a96;
 }
+/* Музыкальный плеер и кнопки управления в шапке */
+.header-controls {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 14px;
+}
+
+.music-player {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.music-toggle,
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(218, 190, 125, 0.55);
+    border-radius: 50%;
+    background: rgba(100, 75, 145, 0.2);
+    color: #e8d5a3;
+    font-size: 21px;
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.music-toggle:hover,
+.theme-toggle:hover {
+    background: rgba(130, 100, 180, 0.35);
+    box-shadow: 0 0 18px rgba(190, 155, 230, 0.3);
+}
+
+.music-toggle:hover {
+    transform: scale(1.08);
+}
+
+.theme-toggle:hover {
+    transform: rotate(25deg);
+}
+
+#musicIcon {
+    position: relative;
+    display: inline-block;
+}
+
+.music-toggle[aria-pressed="false"] #musicIcon::after {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 2px;
+    left: -3px;
+    top: 50%;
+    background: currentColor;
+    transform: rotate(-45deg);
+}
+
+.music-text-hidden {
+    display: none;
+}
+
+body.light-theme .music-toggle,
+body.light-theme .theme-toggle {
+    color: #514466;
+    background: rgba(145, 130, 170, 0.3);
+    border-color: rgba(100, 85, 125, 0.4);
+}
+
+body.light-theme .music-toggle:hover,
+body.light-theme .theme-toggle:hover {
+    background: rgba(165, 145, 190, 0.45);
+    box-shadow: 0 0 18px rgba(150, 125, 185, 0.3);
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+    -webkit-text-fill-color: #f5f0df !important;
+    -webkit-box-shadow: 0 0 0 1000px #18213f inset !important;
+    caret-color: #f5f0df;
+    transition: background-color 9999s ease-out;
+}
     </style>
 </head>
 
@@ -1586,7 +1679,8 @@ body.light-theme .footer-copy {
     <div class="cloud-layer"></div>
     <div class="nebula-layer"></div>
 
-    <header>
+    
+<header>
     <a href="#" class="logo">YA TARO</a>
 
     <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
@@ -1595,7 +1689,7 @@ body.light-theme .footer-copy {
         <span></span>
     </button>
 
-        <nav>
+    <nav>
         <a href="#services">Услуги</a>
         <a href="#our-cards">Наш мир Таро</a>
         <a href="#approach">Наш подход</a>
@@ -1603,10 +1697,25 @@ body.light-theme .footer-copy {
         <a href="#contact">Контакты</a>
     </nav>
 
-    <button id="themeToggle" class="theme-toggle" aria-label="Включить светлую тему">
+    <div class="header-controls">
+
+    <div class="music-player">
+        <button id="musicToggle" class="music-toggle"
+            aria-label="Включить музыку" aria-pressed="false">
+            <span id="musicIcon">♫</span>
+            <span id="musicText" class="music-text-hidden">Включить музыку</span>
+        </button>
+
+    </div>
+
+    <button id="themeToggle" class="theme-toggle"
+        aria-label="Включить светлую тему">
         ☀
     </button>
+
+</div>
 </header>
+
 
     <main>
         <section class="hero">
@@ -1814,9 +1923,38 @@ body.light-theme .footer-copy {
             Мы будем рады помочь вам начать этот путь.
         </p>
 
-        <a href="https://t.me/enmayashi" class="contact-button" target="_blank" rel="noopener noreferrer">
-    Связаться с нами
-</a>
+        <form class="booking-form" id="bookingForm">
+            <div class="booking-field">
+                <label for="bookingName">Ваше имя</label>
+                <input type="text" id="bookingName" name="name" autocomplete="name" placeholder="Как к вам обращаться?" required maxlength="80">
+            </div>
+            <div class="booking-field">
+                <label for="bookingContact">Контакт для связи</label>
+                <input type="text" id="bookingContact" name="contact" placeholder="Telegram, телефон или email" required maxlength="120">
+            </div>
+            <div class="booking-field">
+                <label for="bookingService">Что вас интересует?</label>
+                <select id="bookingService" name="service" required>
+                    <option value="" disabled selected>Выберите практику</option>
+                    <option value="Расклад Таро">Расклад Таро</option>
+                    <option value="Отношения">Отношения</option>
+                    <option value="Путь к себе">Путь к себе</option>
+                    <option value="Пока не определился(ась)">Пока не определился(ась)</option>
+                </select>
+            </div>
+            <div class="booking-field">
+                <label for="bookingDate">Желаемая дата (необязательно)</label>
+                <input type="date" id="bookingDate" name="date">
+            </div>
+            <div class="booking-field">
+                <label for="bookingQuestion">Ваш вопрос или пожелания</label>
+                <textarea id="bookingQuestion" name="question" placeholder="Кратко расскажите, с чем хотите обратиться (необязательно)" maxlength="1000"></textarea>
+            </div>
+            <button class="booking-submit" type="submit">Отправить заявку в Telegram</button>
+        </form>
+        <div class="booking-note">
+            Заявка откроется в Telegram в виде подготовленного сообщения. Проверьте его и нажмите «Отправить». Данные не сохраняются на сайте.
+        </div>
 
     </div>
 
@@ -2181,124 +2319,96 @@ window.addEventListener("scroll", updateCosmicDepth, {
 
 updateCosmicDepth();
 
-// Музыкальный плеер YA TARO
+// Форма записи YA TARO — подготовка заявки в Telegram
+const bookingForm = document.getElementById("bookingForm");
+if (bookingForm) {
+    bookingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(bookingForm);
+        const name = String(formData.get("name") || "").trim();
+        const contact = String(formData.get("contact") || "").trim();
+        const service = String(formData.get("service") || "").trim();
+        const date = String(formData.get("date") || "").trim();
+        const question = String(formData.get("question") || "").trim();
+        const message = [
+            "Здравствуйте! Хочу оставить заявку на консультацию YA TARO.",
+            "",
+            `Имя: ${name}`,
+            `Контакт для связи: ${contact}`,
+            `Интересующая практика: ${service}`,
+            `Желаемая дата: ${date || "Не указана"}`,
+            `Вопрос или пожелания: ${question || "Не указаны"}`
+        ].join("\n");
+        const telegramUrl = `https://t.me/enmayashi?text=${encodeURIComponent(message)}`;
+        window.open(telegramUrl, "_blank", "noopener,noreferrer");
+    });
+}
+
+// Музыкальный плеер YA TARO — без ползунка громкости
 document.addEventListener("DOMContentLoaded", () => {
     const ambientAudio = document.getElementById("ambientAudio");
     const musicToggle = document.getElementById("musicToggle");
     const musicIcon = document.getElementById("musicIcon");
     const musicText = document.getElementById("musicText");
-    const musicVolume = document.getElementById("musicVolume");
+    const themeToggle = document.getElementById("themeToggle");
 
-    if (!ambientAudio || !musicToggle || !musicIcon || !musicText || !musicVolume) {
-        console.error("Музыкальный плеер не найден в HTML");
+    if (!ambientAudio || !musicToggle || !musicIcon || !musicText || !themeToggle) {
+        console.error("Не найдены элементы музыкального плеера или переключателя темы");
         return;
     }
 
-    let targetVolume = musicVolume.value / 100;
-let fadeInterval = null;
+    const playerVolume = 0.3;
+    let fadeInterval = null;
 
-ambientAudio.volume = 0;
+    function fadeMusic(target, duration = 1000) {
+        clearInterval(fadeInterval);
+        const startVolume = ambientAudio.volume;
+        const difference = target - startVolume;
+        const steps = 20;
+        let step = 0;
 
-function fadeMusic(target, duration = 1500) {
-    clearInterval(fadeInterval);
-
-    const startVolume = ambientAudio.volume;
-    const difference = target - startVolume;
-    const steps = 30;
-    const stepTime = duration / steps;
-    let step = 0;
-
-    fadeInterval = setInterval(() => {
-        step++;
-
-        ambientAudio.volume = Math.max(
-            0,
-            Math.min(1, startVolume + difference * (step / steps))
-        );
-
-        if (step >= steps) {
-            clearInterval(fadeInterval);
-            ambientAudio.volume = target;
-        }
-    }, stepTime);
-}
-
-    musicVolume.addEventListener("input", () => {
-    targetVolume = musicVolume.value / 100;
-
-    if (!ambientAudio.paused && ambientAudio.volume > 0) {
-        ambientAudio.volume = targetVolume;
+        fadeInterval = setInterval(() => {
+            step++;
+            ambientAudio.volume = Math.max(0, Math.min(1, startVolume + difference * (step / steps)));
+            if (step >= steps) {
+                clearInterval(fadeInterval);
+                ambientAudio.volume = target;
+                if (target === 0) ambientAudio.pause();
+            }
+        }, duration / steps);
     }
-});
 
-    // Переключение темы YA TARO
-const themeToggle = document.getElementById("themeToggle");
+    ambientAudio.volume = 0;
 
-themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("light-theme");
-
-    const isLight = document.body.classList.contains("light-theme");
-
-    themeToggle.textContent = isLight ? "☾" : "☀";
-
-    themeToggle.setAttribute(
-        "aria-label",
-        isLight ? "Включить тёмную тему" : "Включить светлую тему"
-    );
-});
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("light-theme");
+        const isLight = document.body.classList.contains("light-theme");
+        themeToggle.textContent = isLight ? "☾" : "☀";
+        themeToggle.setAttribute("aria-label", isLight ? "Включить тёмную тему" : "Включить светлую тему");
+    });
 
     musicToggle.addEventListener("click", async () => {
-    if (ambientAudio.paused) {
-        try {
-            ambientAudio.volume = 0;
-            await ambientAudio.play();
-
-            fadeMusic(targetVolume);
-
-            musicIcon.textContent = "♫";
-            musicText.textContent = "Выключить музыку";
-            musicToggle.setAttribute("aria-label", "Выключить музыку");
-            musicToggle.setAttribute("aria-pressed", "true");
-        } catch (error) {
-            console.error("Не удалось запустить музыку:", error);
-            musicText.textContent = "Ошибка воспроизведения";
-        }
-    } else {
-        fadeMusic(0);
-
-        musicIcon.textContent = "♫";
-        musicText.textContent = "Включить музыку";
-        musicToggle.setAttribute("aria-label", "Включить музыку");
-        musicToggle.setAttribute("aria-pressed", "false");
-
-        setTimeout(() => {
-            if (ambientAudio.volume === 0) {
-                ambientAudio.pause();
+        if (ambientAudio.paused) {
+            try {
+                ambientAudio.volume = 0;
+                await ambientAudio.play();
+                musicToggle.setAttribute("aria-pressed", "true");
+                musicToggle.setAttribute("aria-label", "Выключить музыку");
+                musicText.textContent = "Выключить музыку";
+                fadeMusic(playerVolume);
+            } catch (error) {
+                console.error("Не удалось запустить музыку:", error);
+                musicText.textContent = "Ошибка воспроизведения";
             }
-        }, 1550);
-    }
-  });
+        } else {
+            musicToggle.setAttribute("aria-pressed", "false");
+            musicToggle.setAttribute("aria-label", "Включить музыку");
+            musicText.textContent = "Включить музыку";
+            fadeMusic(0);
+        }
+    });
 });
 </script>
-
-<div class="music-player">
-    <button id="musicToggle" class="music-toggle" aria-label="Включить музыку" aria-pressed="false">
-        <span id="musicIcon">♫</span>
-        <span id="musicText">Включить музыку</span>
-    </button>
-
-    <div class="music-volume">
-        <span>♪</span>
-        <input
-            type="range"
-            id="musicVolume"
-            min="0"
-            max="100"
-            value="30"
-            aria-label="Громкость музыки"
-        >
-    </div>
-</div>
 
 <audio id="ambientAudio" src="audio/ambient.mp3" loop preload="none"></audio>
 
