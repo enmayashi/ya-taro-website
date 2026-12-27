@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Таро, самопознание и индивидуальные консультации.">
+    <title>YA TARO — пространство Таро и самопознания</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="YA TARO — пространство Таро, самопознания и новых взглядов на жизненные ситуации. Исследуйте символы карт и находите новые точки зрения.">
+
+<meta name="theme-color" content="#070d1c">
+
+<meta name="robots" content="index, follow">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background:
+    radial-gradient(
+        ellipse at 15% 25%,
+        rgba(90, 45, 145, 0.28),
+        transparent 45%
+    ),
+    radial-gradient(
+        ellipse at 85% 65%,
+        rgba(70, 45, 135, 0.25),
+        transparent 45%
+    ),
+    linear-gradient(
+        135deg,
+        #10142d,
+        #080d1c 55%,
+        #15112d
+    );
+            color: #f5f0e8;
+            overflow-x: hidden;
+        }
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+#stars {
+    transform: translateY(var(--stars-scroll-y, 0px));
+    transition: transform 0.15s linear;
+}
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(48, 67, 125, .28), transparent 45%),
+                radial-gradient(ellipse at 80% 65%, rgba(89, 48, 112, .2), transparent 45%),
+                #070d1c;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7, 13, 28, .25);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(218, 190, 125, .12);
+        }
+
+        .logo {
+            color: #e7ca8b;
+            font-size: 23px;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            color: #d7d3dc;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            transition: color .3s;
+        }
+
+        nav a:hover {
+            color: #e7ca8b;
+        }
+
+        .hero {
+            min-height: 100vh;
+            padding: 150px 8% 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .eyebrow {
+            color: #d8bb7c;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 92px);
+            font-weight: normal;
+            line-height: 1.1;
+            margin-bottom: 28px;
+            background: linear-gradient(120deg, #fff4d8, #d9b86e, #fff0c8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #b9bfd0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 600px;
+            margin: 0 auto 38px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 16px 34px;
+            border: 1px solid #d8bb7c;
+            border-radius: 2px;
+            color: #f6e5bd;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .button:hover {
+            background: #d8bb7c;
+            color: #101626;
+            box-shadow: 0 0 30px rgba(216, 187, 124, .25);
+            transform: translateY(-3px);
+        }
+
+        
+/* Реалистичная Луна YA TARO */
+.moon {
+    position: absolute;
+    top: 19%;
+    right: 13%;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    overflow: visible;
+    cursor: pointer;
+
+    background-image: url("images/moon.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    box-shadow:
+        0 0 25px rgba(255, 235, 190, .35),
+        0 0 65px rgba(220, 205, 160, .3),
+        0 0 120px rgba(150, 175, 220, .15);
+
+    opacity: .95;
+
+    animation:
+        moonGlow 5s ease-in-out infinite alternate;
+
+    transition:
+        transform 1s ease,
+        box-shadow 1s ease,
+        filter 1s ease;
+}
+
+.moon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+
+    box-shadow:
+        inset -12px -5px 20px rgba(10, 15, 30, .35),
+        inset 5px 5px 12px rgba(255, 245, 215, .2);
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        transparent 52%,
+        rgba(235, 215, 165, 0.12) 68%,
+        rgba(190, 195, 225, 0.08) 76%,
+        transparent 100%
+    );
+
+    box-shadow:
+        0 0 25px rgba(235, 215, 165, 0.18),
+        0 0 50px rgba(180, 195, 230, 0.12);
+
+    opacity: 0.8;
+    transition: transform 1s ease, opacity 1s ease;
+}
+
+.moon:hover {
+    transform: scale(1.12) rotate(8deg);
+    filter: brightness(1.12);
+
+    box-shadow:
+        0 0 35px rgba(255, 240, 200, .55),
+        0 0 85px rgba(220, 205, 160, .45),
+        0 0 145px rgba(150, 175, 220, .25);
+}
+
+.moon:hover::after {
+    transform: scale(1.2);
+    opacity: .9;
+}
+
+
+
+        @keyframes moonGlow {
+            from {
+                box-shadow: 0 0 35px rgba(216, 187, 124, .2);
+            }
+            to {
+                box-shadow: 0 0 85px rgba(216, 187, 124, .4);
+            }
+        }
+
+        .section {
+            padding: 110px 8%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #d8bb7c;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .section h2 {
+            font-size: clamp(34px, 5vw, 52px);
+            font-weight: normal;
+            color: #f1dfb9;
+            margin-bottom: 22px;
+        }
+
+        .section-intro {
+            max-width: 650px;
+            margin: 0 auto 55px;
+            color: #aeb6c8;
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service {
+            padding: 42px 28px;
+            border: 1px solid rgba(216, 187, 124, .2);
+            background: linear-gradient(145deg, rgba(29, 39, 68, .75), rgba(13, 21, 41, .8));
+            transition: .4s;
+            position: relative;
+overflow: hidden;
+border: 1px solid rgba(198, 166, 107, .25);
+transition: transform .35s, border-color .35s, box-shadow .35s;
+        }
+.service:hover {
+    transform: translateY(-8px);
+    border-color: #c6a66b;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+}
+
+.service::before {
+    display: block;
+    color: #e7ca8b;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+.service:nth-child(1)::before {
+    content: "☾";
+}
+
+.service:nth-child(2)::before {
+    content: "☼";
+}
+
+.service:nth-child(3)::before {
+    content: "✦";
+}
+        .service:hover {
+            transform: translateY(-9px);
+            border-color: rgba(216, 187, 124, .65);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+        }
+
+        .service-icon {
+            font-size: 38px;
+            margin-bottom: 24px;
+        }
+
+        .service h3 {
+            color: #ead4a6;
+            font-size: 24px;
+            font-weight: normal;
+            margin-bottom: 16px;
+        }
+
+        .service p {
+            color: #aeb6c8;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .about {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 50px 30px;
+            border-top: 1px solid rgba(216, 187, 124, .2);
+            border-bottom: 1px solid rgba(216, 187, 124, .2);
+        }
+
+        .about p {
+            color: #b9bfd0;
+            font-family: Arial, sans-serif;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .contact {
+            padding-bottom: 130px;
+        }
+
+        footer {
+            padding: 30px 8%;
+            text-align: center;
+            border-top: 1px solid rgba(216, 187, 124, .15);
+            color: #7f899e;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+.tarot-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 55px;
+}
+
+.tarot-card {
+    width: 210px;
+    height: 340px;
+    padding: 12px;
+    border: 1px solid #c6a66b;
+    border-radius: 110px 110px 12px 12px;
+    background: linear-gradient(145deg, #25365e, #10182e);
+    box-shadow: 0 0 35px rgba(110, 130, 200, .15);
+    transition: .5s;
+}
+
+.tarot-card:nth-child(1) {
+    transform: rotate(-8deg);
+}
+
+.tarot-card:nth-child(2) {
+    transform: translateY(-20px);
+}
+
+.tarot-card:nth-child(3) {
+    transform: rotate(8deg);
+}
+
+.tarot-card:hover {
+    transform: translateY(-25px) rotate(0deg);
+    box-shadow: 0 0 45px rgba(216, 187, 124, .3);
+}
+
+.tarot-card-inner {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(216, 187, 124, .5);
+    border-radius: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.tarot-symbol {
+    font-size: 75px;
+    color: #e7ca8b;
+    text-shadow: 0 0 25px rgba(216, 187, 124, .5);
+}
+
+.tarot-card h3 {
+    color: #e7ca8b;
+    font-size: 19px;
+    font-weight: normal;
+    letter-spacing: 2px;
+}
+
+.tarot-card p {
+    color: #aeb6c8;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.approach {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.approach-card {
+    padding: 30px 24px;
+    text-align: center;
+    background: rgba(24, 38, 68, .65);
+    border: 1px solid rgba(198, 166, 107, .25);
+    border-radius: 16px;
+    transition: .35s;
+}
+
+.approach-card:hover {
+    transform: translateY(-8px);
+    border-color: #c6a66b;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
+}
+
+.approach-icon {
+    font-size: 35px;
+    color: #e7ca8b;
+    margin-bottom: 18px;
+}
+
+.approach-card h3 {
+    color: #e7ca8b;
+    font-size: 19px;
+    font-weight: normal;
+    margin-bottom: 14px;
+}
+
+.approach-card p {
+    color: #aeb6c8;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+.about-content {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: center;
+    gap: 65px;
+    margin-top: 50px;
+}
+
+.about-visual {
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border: 1px solid rgba(198, 166, 107, .25);
+    border-radius: 180px 180px 20px 20px;
+    background: radial-gradient(
+        circle,
+        rgba(75, 91, 145, .3),
+        rgba(10, 18, 38, .2)
+    );
+}
+
+.about-moon {
+    font-size: 150px;
+    color: #e7ca8b;
+    text-shadow: 0 0 45px rgba(231, 202, 139, .45);
+}
+
+.about-text h2 {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+.about-text p {
+    color: #aeb6c8;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.about-decoration {
+    color: #e7ca8b;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+.contact-content {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 55px 35px;
+    text-align: center;
+    border: 1px solid rgba(198, 166, 107, .3);
+    border-radius: 20px;
+    background: radial-gradient(
+        circle at center,
+        rgba(45, 58, 100, .45),
+        rgba(10, 18, 38, .4)
+    );
+}
+
+.contact-symbol {
+    color: #e7ca8b;
+    font-size: 45px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 25px rgba(231, 202, 139, .4);
+}
+
+.contact-content h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.contact-content p {
+    color: #aeb6c8;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.contact-button {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 1px solid #c6a66b;
+    border-radius: 30px;
+    color: #e7ca8b;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.contact-button:hover {
+    background: #c6a66b;
+    color: #10182e;
+    box-shadow: 0 0 25px rgba(198, 166, 107, .3);
+}
+
+@media (max-width: 700px) {
+    .contact-content {
+        padding: 40px 20px;
+    }
+
+    .contact-content h2 {
+        font-size: 29px;
+    }
+}
+@media (max-width: 700px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-visual {
+        min-height: 260px;
+    }
+
+    .about-moon {
+        font-size: 115px;
+    }
+
+    .about-text h2 {
+        text-align: center;
+    }
+}
+@media (max-width: 700px) {
+    .approach {
+        grid-template-columns: 1fr;
+    }
+}
+        @media (max-width: 700px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .hero {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+
+            .moon {
+                width: 65px;
+                height: 65px;
+                top: 15%;
+                right: 8%;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+
+            .section {
+                padding: 80px 6%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            nav {
+                gap: 9px;
+            }
+
+            nav a {
+                font-size: 10px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+        footer {
+    padding: 35px 20px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(198, 166, 107, .2);
+    text-align: center;
+    background: rgba(5, 10, 23, .45);
+}
+
+.footer-logo {
+    color: #e7ca8b;
+    font-size: 24px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: #aeb6c8;
+    text-decoration: none;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: #e7ca8b;
+}
+
+.footer-copy {
+    color: #737e96;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    margin-top: 20px;
+}
+/* МОБИЛЬНАЯ ШАПКА */
+@media (max-width: 700px) {
+
+    header {
+        padding: 12px 10px;
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 2px;
+        flex-shrink: 0;
+    }
+
+    nav {
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    /* КАРТОЧКИ ТАРО */
+    .tarot-cards {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 20px 12px 35px;
+        margin-top: 30px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tarot-card {
+        flex: 0 0 190px;
+        width: 190px;
+        height: 290px;
+        transform: none;
+        scroll-snap-align: center;
+    }
+
+    .tarot-card:nth-child(1),
+    .tarot-card:nth-child(2),
+    .tarot-card:nth-child(3) {
+        transform: none;
+    }
+
+    .tarot-card-inner {
+        gap: 14px;
+    }
+
+    .tarot-symbol {
+        font-size: 60px;
+    }
+
+    .tarot-card h3 {
+        font-size: 16px;
+    }
+
+    .tarot-card p {
+        font-size: 9px;
+        text-align: center;
+    }
+}
+/* ФИНАЛЬНАЯ НАСТРОЙКА МОБИЛЬНОЙ ВЕРСИИ */
+@media (max-width: 700px) {
+
+    /* Навигация */
+    header {
+        padding: 12px 8px;
+        gap: 6px;
+    }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 1.5px;
+    }
+
+    nav {
+        gap: 7px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    /* Карточки Таро */
+    .tarot-cards {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow: visible;
+        gap: 35px;
+        padding: 20px 0;
+        margin-top: 35px;
+    }
+
+    .tarot-card {
+        flex: none;
+        width: 220px;
+        height: 310px;
+        transform: none;
+        scroll-snap-align: none;
+    }
+
+    .tarot-card:nth-child(1),
+    .tarot-card:nth-child(2),
+    .tarot-card:nth-child(3) {
+        transform: none;
+    }
+
+    .tarot-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .tarot-symbol {
+        font-size: 65px;
+    }
+}
+/* МОБИЛЬНОЕ МЕНЮ */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    background: transparent;
+    border: 1px solid rgba(198, 166, 107, .4);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: #e7ca8b;
+    transition: .3s;
+}
+
+@media (max-width: 700px) {
+
+    header {
+        position: fixed;
+        z-index: 1000;
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    header nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 15px;
+        background: #0b1225;
+        border-top: 1px solid rgba(198, 166, 107, .25);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    header nav.open {
+        display: flex;
+    }
+
+    header nav a {
+        font-size: 14px;
+        padding: 13px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+/* ПЛАВНАЯ ПРОКРУТКА */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.section {
+    scroll-margin-top: 85px;
+}
+
+@media (max-width: 700px) {
+    .section {
+        scroll-margin-top: 65px;
+    }
+}
+/* ИЛЛЮСТРАЦИИ КАРТ ТАРО */
+
+.tarot-card {
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.tarot-card-inner {
+    height: auto;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.tarot-card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: .4s ease;
+}
+
+.tarot-card:hover .tarot-card-image {
+    filter: drop-shadow(0 0 15px rgba(231, 202, 139, .35));
+}
+
+@media (max-width: 700px) {
+    .tarot-card {
+        width: 220px;
+        flex: none;
+    }
+}
+/* АНИМАЦИЯ КАРТ ТАРО */
+
+.tarot-card {
+    transition: transform .45s ease;
+}
+
+.tarot-card-image {
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .35));
+    transition: transform .45s ease, filter .45s ease;
+}
+
+.tarot-card:hover {
+    transform: translateY(-10px);
+}
+
+.tarot-card:hover .tarot-card-image {
+    transform: scale(1.025);
+    filter:
+        drop-shadow(0 0 12px rgba(231, 202, 139, .4))
+        drop-shadow(0 12px 20px rgba(0, 0, 0, .4));
+}
+
+/* Мобильная версия */
+@media (max-width: 700px) {
+    .tarot-card:hover {
+        transform: none;
+    }
+
+    .tarot-card:hover .tarot-card-image {
+        transform: none;
+    }
+}
+
+/* Космический фон YA TARO */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.cosmic-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 25%,
+            rgba(90, 45, 145, 0.28),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 65%,
+            rgba(70, 45, 135, 0.25),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #10142d,
+            #080d1c 55%,
+            #15112d
+        );
+}
+
+/* Общие облака на всех страницах */
+
+/* Живые космические облака YA TARO */
+.cloud-layer {
+    position: fixed;
+    z-index: 2;
+    left: -2%;
+    bottom: -5%;
+    width: 104%;
+    height: 75%;
+
+    background-image: url("images/clouds.png");
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% 100%;
+
+    pointer-events: none;
+    opacity: .85;
+
+    filter: drop-shadow(0 -12px 35px rgba(180, 140, 230, .18));
+
+    animation:
+        cloudsFloat 22s ease-in-out infinite alternate,
+        cloudsGlow 7s ease-in-out infinite alternate;
+}
+
+/* Движение облаков */
+@keyframes cloudsFloat {
+    0% {
+        transform: translate3d(-2%, 0, 0) scale(1);
+    }
+
+    25% {
+        transform: translate3d(1%, -2%, 0) scale(1.04);
+    }
+
+    50% {
+        transform: translate3d(2%, -1%, 0) scale(1.07);
+    }
+
+    75% {
+        transform: translate3d(-1%, -3%, 0) scale(1.05);
+    }
+
+    100% {
+        transform: translate3d(-2%, 0, 0) scale(1.02);
+    }
+}
+
+/* Пульсация свечения */
+@keyframes cloudsGlow {
+    0% {
+        opacity: .65;
+        filter: drop-shadow(
+            0 -10px 25px rgba(150, 120, 210, .12)
+        );
+    }
+
+    50% {
+        opacity: .95;
+        filter: drop-shadow(
+            0 -18px 55px rgba(190, 145, 255, .38)
+        );
+    }
+
+    100% {
+        opacity: .78;
+        filter: drop-shadow(
+            0 -12px 35px rgba(210, 170, 255, .22)
+        );
+    }
+}
+
+
+/* Сохраняем текст поверх облаков */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.moon {
+    z-index: 1;
+}
+
+#stars {
+    z-index: 3;
+}
+/* Содержимое сайта поверх общего фона */
+
+body > header,
+body > main {
+    position: relative;
+    z-index: 1;
+}
+/* Космическая туманность YA TARO */
+.nebula-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background-image: url("images/nebula.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+
+    opacity: 0;
+    mix-blend-mode: screen;
+    animation: nebulaFloat 30s ease-in-out infinite alternate;
+    filter: brightness(var(--scroll-nebula-brightness, 1));
+}
+@keyframes nebulaFloat {
+    0% {
+        transform: scale(1) translate(-1%, 0);
+        opacity: 0.20;
+    }
+
+    50% {
+        transform: scale(1.10) translate(1%, -1%);
+        opacity: 0.38;
+    }
+
+    100% {
+        transform: scale(1.04) translate(-1%, 1%);
+        opacity: 0.28;
+    }
+}
+/* Параллакс-эффект YA TARO */
+
+.moon,
+.cloud-layer,
+.nebula-layer,
+.cosmic-background {
+    translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+    will-change: translate;
+}
+
+.moon {
+    transition:
+        transform 1s ease,
+        box-shadow 1s ease,
+        filter 1s ease,
+        translate 0.8s ease-out;
+}
+/* Эффект космического погружения при прокрутке */
+
+.nebula-layer {
+    scale: var(--scroll-nebula-scale, 1);
+}
+
+.cloud-layer {
+    scale: var(--scroll-cloud-scale, 1);
+}
+/* Временная проверка границы фона */
+.cosmic-background {
+    display: none;
+}
+/* Музыкальный плеер YA TARO */
+.music-player {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    width: 220px;
+    background: rgba(7, 13, 28, 0.88);
+    border: 1px solid rgba(218, 190, 125, 0.45);
+    border-radius: 16px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 25px rgba(160, 120, 220, 0.18);
+}
+
+.music-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 11px;
+    border: 1px solid rgba(218, 190, 125, 0.55);
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(100, 75, 145, 0.35), rgba(20, 30, 60, 0.7));
+    color: #e8d5a3;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.music-toggle:hover {
+    background: rgba(130, 100, 180, 0.35);
+    box-shadow: 0 0 18px rgba(190, 155, 230, 0.25);
+    transform: translateY(-2px);
+}
+
+.music-toggle span:first-child {
+    font-size: 22px;
+}
+
+.music-volume {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d8c28f;
+}
+
+.music-volume input {
+    width: 100%;
+    accent-color: #c9a96e;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .music-player {
+        right: 12px;
+        bottom: 12px;
+        width: 190px;
+    }
+}
+/* Переключатель темы YA TARO */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(218, 190, 125, 0.55);
+    border-radius: 50%;
+    background: rgba(100, 75, 145, 0.2);
+    color: #e8d5a3;
+    font-size: 21px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(25deg);
+    background: rgba(130, 100, 180, 0.35);
+    box-shadow: 0 0 18px rgba(190, 155, 230, 0.3);
+}
+/* =================================
+   СВЕТЛАЯ ТЕМА YA TARO — MOONLIGHT
+================================= */
+
+body.light-theme {
+    background:
+        radial-gradient(
+            ellipse at 15% 25%,
+            rgba(145, 105, 190, 0.22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 65%,
+            rgba(100, 125, 190, 0.20),
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #e8e4f0,
+            #d8dce9 55%,
+            #e9dfeb
+        );
+
+    color: #39334e;
+}
+
+body.light-theme header {
+    background: rgba(225, 220, 239, 0.48);
+    border-bottom: 1px solid rgba(130, 110, 165, 0.22);
+    backdrop-filter: blur(12px);
+}
+
+body.light-theme header a {
+    color: #49405d;
+}
+
+body.light-theme .theme-toggle {
+    background: rgba(145, 130, 170, 0.3);
+    color: #514466;
+    border-color: rgba(100, 85, 125, 0.4);
+}
+
+body.light-theme .music-player {
+    background: rgba(225, 220, 239, 0.58);
+    border-color: rgba(130, 110, 165, 0.35);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 25px rgba(120, 100, 170, 0.12);
+}
+
+body.light-theme .music-toggle {
+    color: #49405d;
+    background: linear-gradient(135deg, #c2b8d2, #b3b7cc);
+}
+
+body.light-theme .music-volume {
+    color: #514466;
+}
+
+body.light-theme .nebula-layer {
+    opacity: 0.45;
+    mix-blend-mode: multiply;
+    filter: brightness(1.15) saturate(0.8);
+}
+
+body.light-theme .cloud-layer {
+    opacity: 0.55;
+    filter:
+        brightness(1.25)
+        saturate(0.75)
+        drop-shadow(0 -12px 35px rgba(125, 100, 175, 0.22));
+}
+
+/* Луна в светлой теме YA TARO */
+body.light-theme .moon {
+    filter: brightness(1.08) saturate(0.9);
+    box-shadow:
+        0 0 30px rgba(190, 155, 110, 0.3),
+        0 0 70px rgba(145, 125, 180, 0.25),
+        0 0 120px rgba(130, 155, 200, 0.18);
+}
+
+body.light-theme .moon::before {
+    box-shadow:
+        inset -12px -5px 20px rgba(55, 45, 75, 0.22),
+        inset 5px 5px 12px rgba(255, 250, 235, 0.3);
+}
+
+body.light-theme .moon::after {
+    background: radial-gradient(
+        circle,
+        transparent 52%,
+        rgba(190, 165, 210, 0.14) 68%,
+        rgba(155, 175, 215, 0.1) 76%,
+        transparent 100%
+    );
+}
+
+/* Карточки практик — светлая тема */
+body.light-theme .service {
+    background: linear-gradient(
+        145deg,
+        rgba(238, 232, 247, 0.88),
+        rgba(216, 216, 235, 0.82)
+    );
+    border: 1px solid rgba(150, 125, 185, 0.35);
+    box-shadow: 0 8px 28px rgba(100, 80, 140, 0.1);
+}
+
+body.light-theme .service:hover {
+    border-color: rgba(185, 150, 95, 0.8);
+    box-shadow: 0 15px 40px rgba(100, 80, 140, 0.2);
+}
+
+body.light-theme .service::before {
+    color: #9b79b9;
+}
+
+body.light-theme .service h3 {
+    color: #59466f;
+}
+
+body.light-theme .service p {
+    color: #655d75;
+}
+
+/* Текст секций — светлая тема */
+body.light-theme .section-label {
+    color: #9674ad;
+}
+
+body.light-theme .section h2 {
+    color: #514363;
+}
+
+body.light-theme .section-intro {
+    color: #686078;
+}
+
+/* Карты Таро — светлая тема */
+body.light-theme .tarot-card {
+    background: linear-gradient(
+        145deg,
+        #e8dff0,
+        #c9c5dc
+    );
+    border-color: #b69a70;
+    box-shadow: 0 0 35px rgba(120, 95, 160, 0.18);
+}
+
+body.light-theme .tarot-card-inner {
+    border-color: rgba(160, 130, 175, 0.55);
+}
+
+body.light-theme .tarot-card h3 {
+    color: #72558d;
+}
+
+body.light-theme .tarot-card p {
+    color: #655b76;
+}
+
+body.light-theme .tarot-symbol {
+    color: #9874b5;
+    text-shadow: 0 0 25px rgba(150, 115, 185, 0.35);
+}
+
+body.light-theme .tarot-card:hover {
+    box-shadow: 0 0 45px rgba(160, 125, 185, 0.3);
+}
+
+/* Наш подход — светлая тема */
+body.light-theme .approach-card {
+    background: linear-gradient(
+        145deg,
+        rgba(238, 232, 247, 0.88),
+        rgba(216, 216, 235, 0.82)
+    );
+    border-color: rgba(150, 125, 185, 0.35);
+    box-shadow: 0 8px 28px rgba(100, 80, 140, 0.1);
+}
+
+body.light-theme .approach-card:hover {
+    border-color: rgba(185, 150, 95, 0.8);
+    box-shadow: 0 10px 35px rgba(100, 80, 140, 0.2);
+}
+
+body.light-theme .approach-icon {
+    color: #9874b5;
+}
+
+body.light-theme .approach-card h3 {
+    color: #59466f;
+}
+
+body.light-theme .approach-card p {
+    color: #655d75;
+}
+
+/* Блок «О нас» — светлая тема */
+body.light-theme .about-visual {
+    border-color: rgba(160, 130, 185, 0.4);
+    background: radial-gradient(
+        circle,
+        rgba(175, 155, 205, 0.28),
+        rgba(220, 215, 235, 0.35)
+    );
+    box-shadow: 0 0 35px rgba(130, 105, 170, 0.12);
+}
+
+body.light-theme .about-moon {
+    color: #9874b5;
+    text-shadow: 0 0 45px rgba(150, 115, 185, 0.4);
+}
+
+body.light-theme .about-text h2 {
+    color: #514363;
+}
+
+body.light-theme .about-text p {
+    color: #655d75;
+}
+
+body.light-theme .about-decoration {
+    color: #9674ad;
+}
+
+/* Контакты — светлая тема */
+body.light-theme .contact-content {
+    border-color: rgba(160, 130, 185, 0.4);
+    background: radial-gradient(
+        circle at center,
+        rgba(210, 195, 230, 0.65),
+        rgba(225, 220, 240, 0.55)
+    );
+    box-shadow: 0 0 35px rgba(130, 105, 170, 0.12);
+}
+
+body.light-theme .contact-symbol {
+    color: #772bb4;
+    text-shadow: 0 0 25px rgba(150, 115, 185, 0.35);
+}
+
+body.light-theme .contact-content h2 {
+    color: #514363;
+}
+
+body.light-theme .contact-content p {
+    color: #655d75;
+}
+
+body.light-theme .contact-button {
+    color: #72558d;
+    border-color: #a88bbd;
+}
+
+body.light-theme .contact-button:hover {
+    background: #a88bbd;
+    color: #ffffff;
+    box-shadow: 0 0 25px rgba(150, 115, 185, 0.3);
+}
+
+/* Подвал — светлая тема */
+body.light-theme footer {
+    border-top-color: rgba(150, 125, 185, 0.3);
+    color: #766b87;
+    background: rgba(210, 205, 230, 0.18);
+}
+
+body.light-theme .footer-logo {
+    color: #72558d;
+}
+
+body.light-theme .footer-links a {
+    color: #655579;
+}
+
+body.light-theme .footer-links a:hover {
+    color: #a17bbd;
+}
+
+body.light-theme .footer-copy {
+    color: #857a96;
+}
+    </style>
+</head>
+
+<body>
+
+    <canvas id="stars"></canvas>
+    <div class="cloud-layer"></div>
+    <div class="nebula-layer"></div>
+
+    <header>
+    <a href="#" class="logo">YA TARO</a>
+
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+        <nav>
+        <a href="#services">Услуги</a>
+        <a href="#our-cards">Наш мир Таро</a>
+        <a href="#approach">Наш подход</a>
+        <a href="#about">О нас</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+
+    <button id="themeToggle" class="theme-toggle" aria-label="Включить светлую тему">
+        ☀
+    </button>
+</header>
+
+    <main>
+        <section class="hero">
+            <div class="cosmic-background"></div>
+<div class="moon"></div>
+
+            <div class="hero-content reveal">
+                <div class="eyebrow">Пространство самопознания</div>
+
+                <h1>Открой свою<br>внутреннюю вселенную</h1>
+
+                <p>
+                    Таро как инструмент самопознания.
+                    Исследуй свои вопросы, взгляни на ситуацию
+                    с новой стороны и найди пространство для размышлений.
+                </p>
+
+                <a href="#services" class="button">ОТКРЫТЬ ДЛЯ СЕБЯ</a>
+            </div>
+        </section>
+
+        <section class="section" id="services">
+            <div class="reveal">
+                <div class="section-label">Что мы предлагаем</div>
+                <h2>Наши практики</h2>
+                <p class="section-intro">
+                    Пространство для знакомства с собой,
+                    исследования вопросов и новых взглядов на ситуации.
+                </p>
+            </div>
+
+            <div class="services">
+                <article class="service reveal">
+                    <h3>Расклады Таро</h3>
+                    <p>
+                        Индивидуальный разбор вашего вопроса
+                        с помощью карт Таро.
+                    </p>
+                </article>
+
+                <article class="service reveal">
+                    <h3>Отношения</h3>
+                    <p>
+                        Исследование отношений, чувств,
+                        ожиданий и личных границ.
+                    </p>
+                </article>
+
+                <article class="service reveal">
+                    <h3>Путь к себе</h3>
+                    <p>
+                        Практика самопознания и поиск
+                        новых перспектив для размышлений.
+                    </p>
+                </article>
+            </div>
+        </section>
+<section class="section" id="our-cards">
+    <div class="reveal">
+        <div class="section-label">Символы и смыслы</div>
+        <h2>Наш мир Таро</h2>
+        <p class="section-intro">
+            Каждая карта — отдельный символ,
+            история и повод взглянуть на ситуацию
+            под новым углом.
+        </p>
+    </div>
+
+    <div class="tarot-cards">
+
+        <div class="tarot-card reveal">
+            <div class="tarot-card-inner">
+                <img
+    src="images/mooon.png"
+    alt="Карта Таро Луна"
+    class="tarot-card-image"
+>
+                <h3>ЛУНА</h3>
+                <p>Интуиция и тайны</p>
+            </div>
+        </div>
+
+        <div class="tarot-card reveal">
+            <div class="tarot-card-inner">
+                <img
+    src="images/Sun.png"
+    alt="Карта Таро Солнце"
+    class="tarot-card-image"
+>
+                <h3>СОЛНЦЕ</h3>
+                <p>Свет и энергия</p>
+            </div>
+        </div>
+
+        <div class="tarot-card reveal">
+            <div class="tarot-card-inner">
+                <img
+    src="images/Star.png"
+    alt="Карта Таро Звезда"
+    class="tarot-card-image"
+>
+                <h3>ЗВЕЗДА</h3>
+                <p>Надежда и путь</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="section" id="approach">
+    <div class="reveal">
+        <div class="section-label">Наш подход</div>
+        <h2>Как мы работаем</h2>
+        <p class="section-intro">
+            Мы создаём пространство, где можно
+            спокойно исследовать свои вопросы
+            и находить новые точки зрения.
+        </p>
+    </div>
+
+    <div class="approach">
+
+        <div class="approach-card reveal">
+            <div class="approach-icon">☾</div>
+            <h3>Внимание</h3>
+            <p>
+                Мы внимательно относимся к каждому
+                вопросу и стараемся понять его суть.
+            </p>
+        </div>
+<div class="approach-card reveal">
+            <div class="approach-icon">☼</div>
+            <h3>Осознанность</h3>
+            <p>
+                Мы помогаем увидеть возможные
+                направления и самостоятельно принять решения.
+            </p>
+        </div>
+        <div class="approach-card reveal">
+            <div class="approach-icon">✧</div>
+            <h3>Символы</h3>
+            <p>
+                Мы рассматриваем карты как символы,
+                помогающие взглянуть на ситуацию иначе.
+            </p>
+        </div>
+
+    </div>
+</section>
+        <section class="section" id="about">
+
+    <div class="about-content">
+
+        <div class="about-visual reveal">
+            <div class="about-moon">☾</div>
+        </div>
+
+        <div class="about-text reveal">
+
+            <div class="about-decoration">
+                ✧ НАША ФИЛОСОФИЯ ✧
+            </div>
+
+            <h2>О мире YA TARO</h2>
+
+            <p>
+                Мы верим, что иногда каждому из нас
+                нужно остановиться, прислушаться к себе
+                и посмотреть на привычные вещи под
+                другим углом.
+            </p>
+
+            <p>
+                Таро для нас — это особый язык символов,
+                образов и ассоциаций, который помогает
+                исследовать внутренние переживания,
+                вопросы и возможные пути.
+            </p>
+
+            <p>
+                Мы создаём пространство без осуждения,
+                спешки и готовых ответов. Здесь главное —
+                ваше внимание к себе и собственным
+                ощущениям.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+        <section class="section" id="contact">
+
+    <div class="contact-content reveal">
+
+        <div class="contact-symbol">✧</div>
+
+        <div class="section-label">Мы на связи</div>
+
+        <h2>Начнём с вашего вопроса?</h2>
+
+        <p>
+            Иногда достаточно одного разговора,
+            чтобы посмотреть на ситуацию по-новому.
+            Мы будем рады помочь вам начать этот путь.
+        </p>
+
+        <a href="https://t.me/enmayashi" class="contact-button" target="_blank" rel="noopener noreferrer">
+    Связаться с нами
+</a>
+
+    </div>
+
+</section>
+    </main>
+
+    <footer>
+
+    <div class="footer-logo">YA TARO</div>
+
+    <div class="footer-links">
+        <a href="#services">Практики</a>
+        <a href="#our-cards">Наш мир Таро</a>
+        <a href="#approach">Наш подход</a>
+        <a href="#about">О нас</a>
+        <a href="#contact">Контакты</a>
+    </div>
+
+    <div class="footer-copy">
+        © 2026 YA TARO. Все права защищены.
+    </div>
+
+</footer>
+
+    <script>
+        
+// Анимированные звёзды и соединяющиеся линии
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let width;
+let height;
+let particles = [];
+let animationFrame;
+
+const mouse = {
+    x: null,
+    y: null
+};
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.min(110, Math.floor(width / 12));
+
+    particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        radius: Math.random() * 1.5 + 0.5,
+        opacity: Math.random() * 0.5 + 0.3,
+        phase: Math.random() * Math.PI * 2,
+        twinkleSpeed: Math.random() * 0.025 + 0.005
+    }));
+}
+
+const shootingStars = [];
+
+function createShootingStar() {
+    const startX = Math.random() * width;
+    const startY = Math.random() * height * 0.5;
+
+    shootingStars.push({
+        x: startX,
+        y: startY,
+        length: Math.random() * 100 + 60,
+        speed: Math.random() * 5 + 4,
+        opacity: 1,
+        angle: Math.PI / 4
+    });
+}
+
+function animateShootingStars() {
+    if (Math.random() < 0.008 && shootingStars.length < 3) {
+        createShootingStar();
+    }
+
+    shootingStars.forEach((star, index) => {
+        star.x += Math.cos(star.angle) * star.speed;
+        star.y += Math.sin(star.angle) * star.speed;
+        star.opacity -= 0.012;
+
+        const tailX = star.x - Math.cos(star.angle) * star.length;
+        const tailY = star.y - Math.sin(star.angle) * star.length;
+
+        const gradient = ctx.createLinearGradient(
+            star.x, star.y, tailX, tailY
+        );
+
+        gradient.addColorStop(0, `rgba(255, 225, 160, ${star.opacity})`);
+        gradient.addColorStop(1, "rgba(255, 225, 160, 0)");
+
+        ctx.beginPath();
+        ctx.moveTo(star.x, star.y);
+        ctx.lineTo(tailX, tailY);
+
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (star.opacity <= 0 || star.x > width || star.y > height) {
+            shootingStars.splice(index, 1);
+        }
+    });
+}
+
+function animateStars() {
+    ctx.clearRect(0, 0, width, height);
+    animateShootingStars();
+
+    particles.forEach((particle, i) => {
+        // Движение звёзд
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        if (particle.x < 0 || particle.x > width) {
+            particle.vx *= -1;
+        }
+
+        if (particle.y < 0 || particle.y > height) {
+            particle.vy *= -1;
+        }
+
+        // Мерцание
+        particle.phase += particle.twinkleSpeed;
+
+        const opacity = particle.opacity *
+            (0.65 + Math.sin(particle.phase) * 0.35);
+
+        // Реакция на курсор
+        if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - particle.x;
+            const dy = mouse.y - particle.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 150 && distance > 0) {
+                const force = (1 - distance / 150) * 0.012;
+
+                particle.x -= dx * force;
+                particle.y -= dy * force;
+            }
+        }
+
+        // Отрисовка звезды
+        ctx.beginPath();
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+        const isLightTheme = document.body.classList.contains("light-theme");
+
+ctx.fillStyle = isLightTheme
+    ? `rgba(91, 61, 145, ${opacity})`
+    : `rgba(220, 225, 255, ${opacity})`;
+        ctx.fill();
+
+        // Соединение звёзд
+        for (let j = i + 1; j < particles.length; j++) {
+            const other = particles[j];
+
+            const dx = particle.x - other.x;
+            const dy = particle.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 125) {
+                ctx.beginPath();
+                ctx.moveTo(particle.x, particle.y);
+                ctx.lineTo(other.x, other.y);
+
+                ctx.strokeStyle =
+               ctx.strokeStyle = isLightTheme
+    ? `rgba(110, 80, 160, ${0.22 * (1 - distance / 125)})`
+    : `rgba(140, 165, 220, ${0.18 * (1 - distance / 125)})`;
+
+                ctx.lineWidth = 0.7;
+                ctx.stroke();
+            }
+        }
+
+        // Соединение звёзд с курсором
+        if (mouse.x !== null && mouse.y !== null) {
+            const dx = particle.x - mouse.x;
+            const dy = particle.y - mouse.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 150) {
+                ctx.beginPath();
+                ctx.moveTo(particle.x, particle.y);
+                ctx.lineTo(mouse.x, mouse.y);
+
+                ctx.strokeStyle =
+                    `rgba(210, 190, 130, ${0.2 * (1 - distance / 150)})`;
+
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+            }
+        }
+    });
+
+    animationFrame = requestAnimationFrame(animateStars);
+}
+
+window.addEventListener("pointermove", (event) => {
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+});
+
+window.addEventListener("pointerleave", () => {
+    mouse.x = null;
+    mouse.y = null;
+});
+
+resizeCanvas();
+animateStars();
+
+window.addEventListener("resize", resizeCanvas);
+
+
+        // Появление элементов при прокрутке
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+<script>
+const menuToggle = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('header nav');
+
+menuToggle.addEventListener('click', function() {
+    const isOpen = navigation.classList.toggle('open');
+
+    menuToggle.classList.toggle('active');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+});
+
+navigation.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+        navigation.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    });
+});
+// Параллакс-эффект YA TARO
+const parallaxElements = [
+    { selector: ".moon", speed: 18 },
+    { selector: ".nebula-layer", speed: 10 },
+    { selector: ".cloud-layer", speed: 5 },
+    { selector: ".cosmic-background", speed: 3 }
+];
+
+let parallaxFrame = null;
+
+document.addEventListener("mousemove", (event) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    if (parallaxFrame) {
+        cancelAnimationFrame(parallaxFrame);
+    }
+
+    parallaxFrame = requestAnimationFrame(() => {
+        const x = (event.clientX / window.innerWidth - 0.5);
+        const y = (event.clientY / window.innerHeight - 0.5);
+
+        parallaxElements.forEach((element) => {
+            const target = document.querySelector(element.selector);
+
+            if (!target) return;
+
+            target.style.setProperty(
+                "--parallax-x",
+                `${x * element.speed}px`
+            );
+
+            target.style.setProperty(
+                "--parallax-y",
+                `${y * element.speed}px`
+            );
+        });
+
+        parallaxFrame = null;
+    });
+});
+
+document.addEventListener("mouseleave", () => {
+    parallaxElements.forEach((element) => {
+        const target = document.querySelector(element.selector);
+
+        if (!target) return;
+
+        target.style.setProperty("--parallax-x", "0px");
+        target.style.setProperty("--parallax-y", "0px");
+    });
+});
+// Космическое погружение при прокрутке
+const updateCosmicDepth = () => {
+    const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    if (scrollableHeight <= 0) return;
+
+    const progress = Math.min(
+        Math.max(window.scrollY / scrollableHeight, 0),
+        1
+    );
+
+    const nebulaScale = 1 + progress * 0.18;
+    const cloudScale = 1 + progress * 0.12;
+    const nebulaBrightness = 1 + progress * 0.45;
+    const starsOffset = progress * -100;
+
+    document.documentElement.style.setProperty(
+        "--scroll-nebula-scale",
+        nebulaScale
+    );
+
+    document.documentElement.style.setProperty(
+        "--scroll-cloud-scale",
+        cloudScale
+    );
+
+    document.documentElement.style.setProperty(
+        "--scroll-nebula-brightness",
+        nebulaBrightness
+    );
+
+    document.documentElement.style.setProperty(
+    "--stars-scroll-y",
+    `${starsOffset}px`
+);
+};
+
+window.addEventListener("scroll", updateCosmicDepth, {
+    passive: true
+});
+
+updateCosmicDepth();
+
+// Музыкальный плеер YA TARO
+document.addEventListener("DOMContentLoaded", () => {
+    const ambientAudio = document.getElementById("ambientAudio");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicIcon = document.getElementById("musicIcon");
+    const musicText = document.getElementById("musicText");
+    const musicVolume = document.getElementById("musicVolume");
+
+    if (!ambientAudio || !musicToggle || !musicIcon || !musicText || !musicVolume) {
+        console.error("Музыкальный плеер не найден в HTML");
+        return;
+    }
+
+    let targetVolume = musicVolume.value / 100;
+let fadeInterval = null;
+
+ambientAudio.volume = 0;
+
+function fadeMusic(target, duration = 1500) {
+    clearInterval(fadeInterval);
+
+    const startVolume = ambientAudio.volume;
+    const difference = target - startVolume;
+    const steps = 30;
+    const stepTime = duration / steps;
+    let step = 0;
+
+    fadeInterval = setInterval(() => {
+        step++;
+
+        ambientAudio.volume = Math.max(
+            0,
+            Math.min(1, startVolume + difference * (step / steps))
+        );
+
+        if (step >= steps) {
+            clearInterval(fadeInterval);
+            ambientAudio.volume = target;
+        }
+    }, stepTime);
+}
+
+    musicVolume.addEventListener("input", () => {
+    targetVolume = musicVolume.value / 100;
+
+    if (!ambientAudio.paused && ambientAudio.volume > 0) {
+        ambientAudio.volume = targetVolume;
+    }
+});
+
+    // Переключение темы YA TARO
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("light-theme");
+
+    const isLight = document.body.classList.contains("light-theme");
+
+    themeToggle.textContent = isLight ? "☾" : "☀";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Включить тёмную тему" : "Включить светлую тему"
+    );
+});
+
+    musicToggle.addEventListener("click", async () => {
+    if (ambientAudio.paused) {
+        try {
+            ambientAudio.volume = 0;
+            await ambientAudio.play();
+
+            fadeMusic(targetVolume);
+
+            musicIcon.textContent = "♫";
+            musicText.textContent = "Выключить музыку";
+            musicToggle.setAttribute("aria-label", "Выключить музыку");
+            musicToggle.setAttribute("aria-pressed", "true");
+        } catch (error) {
+            console.error("Не удалось запустить музыку:", error);
+            musicText.textContent = "Ошибка воспроизведения";
+        }
+    } else {
+        fadeMusic(0);
+
+        musicIcon.textContent = "♫";
+        musicText.textContent = "Включить музыку";
+        musicToggle.setAttribute("aria-label", "Включить музыку");
+        musicToggle.setAttribute("aria-pressed", "false");
+
+        setTimeout(() => {
+            if (ambientAudio.volume === 0) {
+                ambientAudio.pause();
+            }
+        }, 1550);
+    }
+  });
+});
+</script>
+
+<div class="music-player">
+    <button id="musicToggle" class="music-toggle" aria-label="Включить музыку" aria-pressed="false">
+        <span id="musicIcon">♫</span>
+        <span id="musicText">Включить музыку</span>
+    </button>
+
+    <div class="music-volume">
+        <span>♪</span>
+        <input
+            type="range"
+            id="musicVolume"
+            min="0"
+            max="100"
+            value="30"
+            aria-label="Громкость музыки"
+        >
+    </div>
+</div>
+
+<audio id="ambientAudio" src="audio/ambient.mp3" loop preload="none"></audio>
+
+</body>
+</html>
