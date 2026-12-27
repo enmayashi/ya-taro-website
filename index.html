@@ -2171,12 +2171,51 @@ ctx.fillStyle = isLightTheme
     animationFrame = requestAnimationFrame(animateStars);
 }
 
+let touchReactionTimer = null;
+
+// Движение курсора мыши или пальца
 window.addEventListener("pointermove", (event) => {
     mouse.x = event.clientX;
     mouse.y = event.clientY;
+
+    // Во время движения пальца эффект остаётся активным
+    if (event.pointerType === "touch") {
+        clearTimeout(touchReactionTimer);
+        touchReactionTimer = setTimeout(() => {
+            mouse.x = null;
+            mouse.y = null;
+        }, 650);
+    }
 });
 
-window.addEventListener("pointerleave", () => {
+// Короткий импульс при касании экрана: звёзды реагируют даже на простой тап
+window.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
+    mouse.x = event.clientX;
+    mouse.y = event.clientY;
+
+    clearTimeout(touchReactionTimer);
+});
+
+window.addEventListener("pointerup", (event) => {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
+    clearTimeout(touchReactionTimer);
+    touchReactionTimer = setTimeout(() => {
+        mouse.x = null;
+        mouse.y = null;
+    }, 650);
+});
+
+window.addEventListener("pointercancel", () => {
+    clearTimeout(touchReactionTimer);
+    mouse.x = null;
+    mouse.y = null;
+});
+
+window.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "touch") return;
     mouse.x = null;
     mouse.y = null;
 });
