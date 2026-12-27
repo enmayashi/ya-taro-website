@@ -1670,7 +1670,106 @@ select:-webkit-autofill {
     caret-color: #f5f0df;
     transition: background-color 9999s ease-out;
 }
-    </style>
+    
+
+/* МОБИЛЬНЫЕ ИСПРАВЛЕНИЯ: меню, кнопки и касания карт */
+@media (max-width: 700px) {
+    header {
+        min-height: 58px;
+        padding: 8px 4%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        column-gap: 10px;
+        row-gap: 0;
+    }
+
+    header .logo {
+        font-size: 18px;
+        flex: 0 0 auto;
+    }
+
+    header .menu-toggle {
+        order: 2;
+        flex: 0 0 38px;
+        position: relative;
+        z-index: 1003;
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+
+    header .header-controls {
+        order: 3;
+        margin-left: auto;
+        position: relative;
+        z-index: 1003;
+        gap: 8px;
+    }
+
+    header .music-toggle,
+    header .theme-toggle {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        touch-action: manipulation;
+        pointer-events: auto;
+    }
+
+    header nav {
+        order: 4;
+        position: static;
+        display: none;
+        flex: 0 0 calc(100% + 8vw);
+        width: calc(100% + 8vw);
+        margin: 8px -4vw 0;
+        padding: 8px 4vw 12px;
+        background: #080f23;
+        border-top: 1px solid rgba(198, 166, 107, .3);
+        border-bottom: 1px solid rgba(198, 166, 107, .2);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, .35);
+        gap: 0;
+        z-index: 1002;
+    }
+
+    header nav.open {
+        display: flex;
+    }
+
+    header nav a {
+        display: block;
+        padding: 11px 8px;
+        line-height: 1.25;
+    }
+
+    /* Когда меню раскрыто, сдвигаем первый экран ниже его пунктов. */
+    body:has(header nav.open) main .hero {
+        padding-top: 370px;
+    }
+
+    .tarot-card {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        cursor: pointer;
+    }
+
+    .tarot-card.is-tapped {
+        transform: translateY(-9px) scale(1.025) !important;
+        filter: drop-shadow(0 0 18px rgba(231, 202, 139, .55));
+    }
+
+    .tarot-card.is-tapped .tarot-card-image {
+        transform: scale(1.035);
+        filter: drop-shadow(0 0 16px rgba(231, 202, 139, .55));
+    }
+}
+
+header button,
+header a,
+.tarot-card {
+    -webkit-tap-highlight-color: transparent;
+}
+
+</style>
 </head>
 
 <body>
@@ -2247,18 +2346,44 @@ window.addEventListener("resize", resizeCanvas);
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('header nav');
 
-menuToggle.addEventListener('click', function() {
-    const isOpen = navigation.classList.toggle('open');
-
-    menuToggle.classList.toggle('active');
-    menuToggle.setAttribute('aria-expanded', isOpen);
-});
-
-navigation.querySelectorAll('a').forEach(function(link) {
-    link.addEventListener('click', function() {
+if (menuToggle && navigation) {
+    const closeMobileMenu = () => {
         navigation.classList.remove('open');
         menuToggle.classList.remove('active');
         menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Открыть меню');
+    };
+
+    menuToggle.addEventListener('click', () => {
+        const isOpen = navigation.classList.toggle('open');
+        menuToggle.classList.toggle('active', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    });
+
+    navigation.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 700) closeMobileMenu();
+    });
+}
+
+// Анимация карт Таро при касании на телефоне и планшете
+const tarotCards = document.querySelectorAll('.tarot-card');
+tarotCards.forEach(card => {
+    let tapTimer;
+    card.addEventListener('pointerdown', event => {
+        if (event.pointerType === 'mouse') return;
+        tarotCards.forEach(item => item.classList.remove('is-tapped'));
+        card.classList.add('is-tapped');
+        clearTimeout(tapTimer);
+        tapTimer = setTimeout(() => card.classList.remove('is-tapped'), 750);
+    });
+    card.addEventListener('pointercancel', () => {
+        clearTimeout(tapTimer);
+        card.classList.remove('is-tapped');
     });
 });
 // Параллакс-эффект YA TARO
