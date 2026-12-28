@@ -2049,10 +2049,10 @@ header a,
                 <label for="bookingQuestion">Ваш вопрос или пожелания</label>
                 <textarea id="bookingQuestion" name="question" placeholder="Кратко расскажите, с чем хотите обратиться (необязательно)" maxlength="1000"></textarea>
             </div>
-            <button class="booking-submit" type="submit">Отправить заявку в Telegram</button>
+            <button class="booking-submit" type="submit">Проверить форму</button>
         </form>
         <div class="booking-note">
-            Заявка откроется в Telegram в виде подготовленного сообщения. Проверьте его и нажмите «Отправить». Данные не сохраняются на сайте.
+            Демонстрационная форма: после отправки появится подтверждение. Данные никуда не отправляются и не сохраняются.
         </div>
 
     </div>
@@ -2483,28 +2483,17 @@ window.addEventListener("scroll", updateCosmicDepth, {
 
 updateCosmicDepth();
 
-// Форма записи YA TARO — подготовка заявки в Telegram
+// Демонстрационная форма YA TARO — данные никуда не отправляются
 const bookingForm = document.getElementById("bookingForm");
 if (bookingForm) {
     bookingForm.addEventListener("submit", (event) => {
         event.preventDefault();
-        const formData = new FormData(bookingForm);
-        const name = String(formData.get("name") || "").trim();
-        const contact = String(formData.get("contact") || "").trim();
-        const service = String(formData.get("service") || "").trim();
-        const date = String(formData.get("date") || "").trim();
-        const question = String(formData.get("question") || "").trim();
-        const message = [
-            "Здравствуйте! Хочу оставить заявку на консультацию YA TARO.",
-            "",
-            `Имя: ${name}`,
-            `Контакт для связи: ${contact}`,
-            `Интересующая практика: ${service}`,
-            `Желаемая дата: ${date || "Не указана"}`,
-            `Вопрос или пожелания: ${question || "Не указаны"}`
-        ].join("\n");
-        const telegramUrl = `https://t.me/enmayashi?text=${encodeURIComponent(message)}`;
-        window.open(telegramUrl, "_blank", "noopener,noreferrer");
+        const note = document.querySelector(".booking-note");
+        if (note) {
+            note.textContent = "Спасибо! Это демонстрационная форма: заявка не отправлена и данные не сохранены.";
+            note.setAttribute("role", "status");
+        }
+        bookingForm.reset();
     });
 }
 
